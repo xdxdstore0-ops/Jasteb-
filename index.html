@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FF Account Showcase</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background: #0a0a0a; color: #fff; }
+        .hero-gradient { background: linear-gradient(180deg, rgba(255,0,0,0.2) 0%, #0a0a0a 100%); }
+        .card { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); transition: 0.3s; }
+        .card:hover { border-color: #ff4545; box-shadow: 0 0 15px rgba(255, 69, 69, 0.3); }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <div class="hero-gradient flex flex-col items-center pt-20 px-5">
+        <h1 id="brandName" class="text-4xl font-black text-red-600 tracking-tighter italic mb-2">FF SHOWCASE</h1>
+        <p class="text-gray-400 text-sm mb-10 text-center">Pamerkan Koleksi Akun Sultan & Statistik Booyah Kamu!</p>
+
+        <div class="w-full max-w-sm mb-10 p-4 card rounded-xl">
+            <p class="text-[10px] text-gray-500 uppercase mb-2">Edit Nama Panel:</p>
+            <div class="flex gap-2">
+                <input type="text" id="inputName" placeholder="Ganti nama..." class="flex-1 bg-black/50 border border-gray-700 p-2 rounded text-sm outline-none focus:border-red-600">
+                <button onclick="changeName()" class="bg-red-600 px-4 py-2 rounded text-sm font-bold">SET</button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
+            <div class="card p-5 rounded-2xl flex items-center gap-4">
+                <div class="w-16 h-16 bg-red-900 rounded-full flex items-center justify-center text-2xl font-bold">S1</div>
+                <div>
+                    <h3 class="font-bold text-lg text-yellow-500">Akun Old Season 1</h3>
+                    <p class="text-xs text-gray-400 italic">Full Skin Evo & Bundle Langka</p>
+                </div>
+            </div>
+
+            <div class="card p-5 rounded-2xl flex items-center gap-4">
+                <div class="w-16 h-16 bg-blue-900 rounded-full flex items-center justify-center text-2xl font-bold">GM</div>
+                <div>
+                    <h3 class="font-bold text-lg text-blue-400">Akun Grandmaster</h3>
+                    <p class="text-xs text-gray-400 italic">Winrate 90% + KD 15.00</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function changeName() {
+            const newName = document.getElementById('inputName').value;
+            if(newName) {
+                document.getElementById('brandName').innerText = newName.toUpperCase();
+                localStorage.setItem('saved_brand', newName.toUpperCase());
+            }
+        }
+
+        window.onload = () => {
+            const saved = localStorage.getItem('saved_brand');
+            if(saved) document.getElementById('brandName').innerText = saved;
+        }
+    </script>
+</body>
+</html>
